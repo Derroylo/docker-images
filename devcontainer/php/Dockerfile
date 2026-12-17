@@ -95,6 +95,7 @@ RUN curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/deb
         php${PHP_VERSION}-zip \
     && update-alternatives --set php /usr/bin/php${PHP_VERSION} \
     && ln -sf /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/rewrite.load \
+    && mkdir -p /var/run/apache2 /var/lock/apache2 \
     && chown -R ${USER}:${USER_GROUP} /etc/apache2 /var/run/apache2 /var/lock/apache2 /var/log/apache2 /var/www/html \
     && rm -rf /var/lib/apt/lists/*
 
